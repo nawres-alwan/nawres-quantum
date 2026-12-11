@@ -7,7 +7,22 @@ press **Run**, and see the circuit, counts, exact probabilities, Bloch vectors,
 statevector and circuit cost (depth, gate and CX counts before and after transpiling).
 Every circuit can be exported as a runnable Qiskit script or OpenQASM.
 
-It runs locally in your browser; no internet connection or IBM account is needed.
+It runs in two ways: **locally** on your own computer (no internet connection or IBM account
+needed) or **online** in any web browser through the hosted version.
+
+### Local or online: which one should I use?
+
+| | Local app (on your computer) | Online version (web browser) |
+|---|---|---|
+| Circuit drawing (Circuit tab) | Qiskit **matplotlib (mpl)** drawing, downloadable as PNG | Qiskit **text** drawing |
+| Everything else (editor, Run, counts, probabilities, Bloch, statevector, noise, cost, image models, export) | ✓ | ✓ |
+| Installation | Needed once (`run_windows.bat`) | None, just open the link |
+| Works without internet | ✓ | ✗ |
+
+**Researchers who want the matplotlib (mpl) circuit drawings**, for example for papers or slides,
+should download the program and run it locally (see *Quick start* below).
+**To work directly in the browser**, use the online version: everything works the same, and the
+circuit is shown as Qiskit's standard text drawing instead of the mpl picture.
 
 ![MCQI image circuit and decode](docs/screenshot_mcqi.png)
 
@@ -98,7 +113,8 @@ to `main` redeploys it:
 3. The app is live at `https://nawres-quantum.vercel.app` (or the address Vercel shows).
 
 To stay within the serverless size limit the online build skips matplotlib, so the Circuit tab shows
-Qiskit's text drawing there; the local app (`run_windows.bat`, `requirements.txt`) has the full PNG drawing.
+Qiskit's text drawing there. For matplotlib (mpl) drawings, run the app locally
+(`run_windows.bat` or `requirements.txt`); see *Local or online* above.
 The GitHub Action in `.github/workflows/ci.yml` runs the tests on every push.
 
 Docker is still supported: `docker build -t nawres-quantum . && docker run -p 7860:7860 nawres-quantum`.
