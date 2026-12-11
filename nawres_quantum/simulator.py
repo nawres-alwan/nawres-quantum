@@ -42,10 +42,22 @@ def noisy_state(core, p1: float, p2: float) -> DensityMatrix:
     return rho
 
 
-def circuit_png(qc, dpi: int = 110) -> str:
-    """Circuit diagram drawn by Qiskit (matplotlib), as a base64 PNG."""
-    import matplotlib
-    matplotlib.use("Agg")
+def circuit_text(qc) -> str:
+    """Circuit diagram drawn by Qiskit as text (no extra packages needed)."""
+    return str(qc.draw("text", fold=-1))
+
+
+def circuit_png(qc, dpi: int = 110) -> str | None:
+    """Circuit diagram drawn by Qiskit (matplotlib), as a base64 PNG.
+
+    Returns None when matplotlib is not installed (e.g. a slim serverless build);
+    the UI then shows the text drawing instead.
+    """
+    try:
+        import matplotlib
+        matplotlib.use("Agg")
+    except (ImportError, AttributeError):    # not installed (or only a stray folder named matplotlib)
+        return None
     import matplotlib.pyplot as plt
     fig = qc.draw("mpl", fold=-1, style={"name": "iqp"})
     buf = io.BytesIO()
@@ -70,7 +82,7 @@ def circuit_stats(qc) -> dict:
 
 def draw(model: dict, auto_measure: bool = True) -> dict:
     built = build(model, auto_measure)
-    return {"image": circuit_png(built.qc), "stats": circuit_stats(built.qc)}
+    return {"image": circuit_png(built.qc), "text": circuit_text(built.qc), "stats": circuit_stats(built.qc)}
 
 
 def run(model: dict, shots: int = 1024, seed: int | None = None, noise: dict | None = None,
@@ -143,6 +155,7 @@ def run(model: dict, shots: int = 1024, seed: int | None = None, noise: dict | N
     result["stats"] = circuit_stats(qc)
     if include_image:
         result["image"] = circuit_png(qc)
+        result["text"] = circuit_text(qc)
 
     result["image_decode"] = None
     if measured == list(range(n)) and m["meta"].get("template") in ("qimage", "afqirhsi_2x2"):

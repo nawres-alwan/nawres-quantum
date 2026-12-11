@@ -9,16 +9,17 @@ description = "Nawres Quantum: a drag-and-drop quantum circuit builder built on 
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [{ name = "Nawras" }]
+# Core runtime. matplotlib (PNG circuit drawings) is an optional extra so the app
+# also fits small serverless hosts; requirements.txt installs everything.
 dependencies = [
   "qiskit>=2.3,<3",
   "numpy>=1.26",
-  "matplotlib>=3.8",
-  "pylatexenc>=2.10",
   "fastapi>=0.110",
-  "uvicorn>=0.29",
 ]
 
 [project.optional-dependencies]
+draw = ["matplotlib>=3.8", "pylatexenc>=2.10"]
+server = ["uvicorn>=0.29"]
 test = ["pytest>=8", "httpx>=0.27"]
 
 [project.scripts]
@@ -29,6 +30,9 @@ packages = ["nawres_quantum"]
 
 [tool.setuptools.package-data]
 nawres_quantum = ["static/*"]
+
+[tool.vercel]
+entrypoint = "nawres_quantum.app:app"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

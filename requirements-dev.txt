@@ -1,0 +1,4 @@
+# Tests
+-r requirements.txt
+pytest
+httpx

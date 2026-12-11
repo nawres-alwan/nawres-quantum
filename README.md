@@ -29,7 +29,7 @@ nawres-quantum
 ```
 
 Options: `nawres-quantum --port 8080` or `--no-browser`.
-Tests: `python -m pytest -q` (or `run_tests_windows.bat`).
+Tests: `pip install -r requirements-dev.txt` then `python -m pytest -q` (or `run_tests_windows.bat`).
 
 ## Using it
 
@@ -87,20 +87,21 @@ channel with probability p₁ after each single-qubit gate, p₂ on every qubit 
 each multi-qubit gate, and a classical readout bit-flip probability. Noisy runs
 use a density matrix (Qiskit `DensityMatrix`), so purity Tr(ρ²) is reported.
 
-## Online version (Render, free)
+## Online version (Vercel, free, no card)
 
-The repository includes a `Dockerfile` and a Render Blueprint (`render.yaml`), so it can
-run as a free public web app that redeploys on every push to `main`:
+The app also runs as a serverless function on [Vercel](https://vercel.com)'s free Hobby plan.
+`pyproject.toml` tells Vercel where the app is (`[tool.vercel] entrypoint`), and every push
+to `main` redeploys it:
 
-1. Sign in at [render.com](https://render.com) with your GitHub account (no card needed).
-2. **New → Blueprint**, choose this repository, then **Apply**.
-3. After the first build (a few minutes) the app is live at `https://nawres-quantum.onrender.com`
-   (or the address Render shows).
+1. Sign in at [vercel.com](https://vercel.com/signup) with **Continue with GitHub** (Hobby plan, no card).
+2. **Add New → Project**, import `nawres-quantum`, keep the detected settings, press **Deploy**.
+3. The app is live at `https://nawres-quantum.vercel.app` (or the address Vercel shows).
 
-Free services sleep after 15 minutes without visitors; the next visit wakes them in about a minute.
+To stay within the serverless size limit the online build skips matplotlib, so the Circuit tab shows
+Qiskit's text drawing there; the local app (`run_windows.bat`, `requirements.txt`) has the full PNG drawing.
 The GitHub Action in `.github/workflows/ci.yml` runs the tests on every push.
 
-Run the same container locally: `docker build -t nawres-quantum . && docker run -p 7860:7860 nawres-quantum`.
+Docker is still supported: `docker build -t nawres-quantum . && docker run -p 7860:7860 nawres-quantum`.
 
 ## Architecture
 

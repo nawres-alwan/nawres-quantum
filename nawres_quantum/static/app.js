@@ -10,7 +10,7 @@ let CAT = null;                 // gate catalogue from the server
 let state = emptyCircuit(3);
 let undoStack = [], redoStack = [];
 let selected = null;            // {r, c}
-let lastResult = null, lastImage = null, stale = false;
+let lastResult = null, lastImage = null, lastText = "", stale = false;
 let activeTab = "circuit";
 
 function emptyCircuit(n) {
@@ -381,7 +381,7 @@ async function runCircuit() {
   setStatus("Simulating…", "busy");
   try {
     const res = await api("/api/run", { circuit: state, options: options() });
-    lastResult = res; lastImage = res.image;
+    lastResult = res; lastImage = res.image; lastText = res.text || "";
     setStale(false);
     renderResults();
     if (["circuit", "code"].includes(activeTab)) showTab("counts");
@@ -402,7 +402,7 @@ async function runCircuit() {
 async function drawCircuit() {
   try {
     const res = await api("/api/draw", { circuit: state, auto_measure: $("autoMeasure").checked });
-    lastImage = res.image;
+    lastImage = res.image; lastText = res.text || "";
     renderCircuitImage(res.stats);
     showTab("circuit");
   } catch (err) { toast(err.message, true); }
@@ -458,7 +458,7 @@ function bindToolbar() {
   };
   $("btnPng").onclick = async () => {
     if (!lastImage || stale) await drawCircuit();
-    if (!lastImage) return;
+    if (!lastImage) { if (lastText) toast("PNG drawing needs matplotlib; this server shows the text drawing.", true); return; }
     const bin = atob(lastImage), buf = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
     download(fileBase() + ".png", new Blob([buf], { type: "image/png" }));
@@ -536,7 +536,8 @@ function card(k, v) { return `<div class="card"><div class="v">${esc(v)}</div><d
 function renderCircuitImage(stats) {
   const p = $("panel-circuit");
   let html = stats ? `<div class="cards">${card("qubits", stats.qubits)}${card("depth", stats.depth)}${card("gates", stats.gates)}${card("transpiled depth (u, cx)", stats.transpiled.depth)}${card("CX count", stats.transpiled.cx)}</div>` : "";
-  html += lastImage ? `<img alt="circuit diagram" src="data:image/png;base64,${lastImage}">` : "";
+  html += lastImage ? `<img alt="circuit diagram" src="data:image/png;base64,${lastImage}">`
+    : lastText ? `<pre class="mono" style="font-size:12px;line-height:1.15;overflow:auto">${esc(lastText)}</pre>` : "";
   p.innerHTML = html;
 }
 
@@ -778,7 +779,7 @@ async function init() {
   try {
     const [cat, info, temps] = await Promise.all([api("/api/gates"), api("/api/info"), api("/api/templates")]);
     CAT = cat;
-    $("sbVersion").textContent = `Nawres Quantum v${info.version} · Qiskit ${info.qiskit} · local server`;
+    $("sbVersion").textContent = `Nawres Quantum v${info.version} · Qiskit ${info.qiskit} · server ready`;
     $("aboutVersion").textContent = `Version ${info.version} · Qiskit ${info.qiskit}`;
     QIR.info = await api("/api/qimage/models");
     $("qirModels").innerHTML = Object.keys(QIR.info).map((m) => `<button data-model="${m}">${m}</button>`).join("");

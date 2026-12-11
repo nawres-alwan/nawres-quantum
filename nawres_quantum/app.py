@@ -1,7 +1,12 @@
 """FastAPI server: serves the drag-and-drop UI and runs circuits with Qiskit."""
 from __future__ import annotations
 
+import os
+import tempfile
 from pathlib import Path
+
+# Serverless hosts (e.g. Vercel) have a read-only home: keep matplotlib's cache in /tmp
+os.environ.setdefault("MPLCONFIGDIR", os.path.join(tempfile.gettempdir(), "nawres_quantum_mplconfig"))
 
 import qiskit
 from fastapi import Body, FastAPI, HTTPException
