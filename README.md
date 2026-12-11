@@ -87,6 +87,21 @@ channel with probability p₁ after each single-qubit gate, p₂ on every qubit 
 each multi-qubit gate, and a classical readout bit-flip probability. Noisy runs
 use a density matrix (Qiskit `DensityMatrix`), so purity Tr(ρ²) is reported.
 
+## Online version (Render, free)
+
+The repository includes a `Dockerfile` and a Render Blueprint (`render.yaml`), so it can
+run as a free public web app that redeploys on every push to `main`:
+
+1. Sign in at [render.com](https://render.com) with your GitHub account (no card needed).
+2. **New → Blueprint**, choose this repository, then **Apply**.
+3. After the first build (a few minutes) the app is live at `https://nawres-quantum.onrender.com`
+   (or the address Render shows).
+
+Free services sleep after 15 minutes without visitors; the next visit wakes them in about a minute.
+The GitHub Action in `.github/workflows/ci.yml` runs the tests on every push.
+
+Run the same container locally: `docker build -t nawres-quantum . && docker run -p 7860:7860 nawres-quantum`.
+
 ## Architecture
 
 ```

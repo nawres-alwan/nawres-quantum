@@ -1,0 +1,10 @@
+# Render Blueprint: free web service built from the Dockerfile.
+# Render → New → Blueprint → pick this repository → Apply.
+services:
+  - type: web
+    name: nawres-quantum
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/info
+    autoDeploy: true
