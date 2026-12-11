@@ -113,12 +113,5 @@ Circuit JSON (one cell per qubit per column):
 Gates: `h x y z s sdg t tdg sx rx ry rz p u ctrl actrl swap measure barrier`.
 Parameters are strings evaluated safely (numbers, `pi`, `e`, + − × ÷ **, sqrt, sin, cos…).
 
-## تشغيل سريع (بالعربي)
-
-1. افتح المجلد واضغط مرتين على `run_windows.bat`. أول مرة يثبّت المكتبات (دقائق قليلة)، وبعدها يفتح المتصفح مباشرة.
-2. اختر عدد الـ qubits من − / +، واسحب الـ gates إلى الأسلاك.
-3. حدد الـ shots والـ seed (والـ noise إذا أردت)، ثم اضغط ▶ Run.
-4. للصور الكمية: من قسم *Quantum image (QIR)* اختر FRQI أو NEQR أو MCQI أو AFQIRHSI، والحجم والألوان، ثم *Build image circuit* ثم Run، وافتح تبويب *Image decode*.
-
 ---
 Nawres Quantum 0.2.0 · Python · Qiskit 2.6 · FastAPI.
