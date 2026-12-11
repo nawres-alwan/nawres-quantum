@@ -1,0 +1,50 @@
+{
+ "name": "GHZ state (3 qubits)",
+ "num_qubits": 3,
+ "labels": [
+  "q0",
+  "q1",
+  "q2"
+ ],
+ "columns": [
+  [
+   {
+    "g": "h"
+   },
+   null,
+   null
+  ],
+  [
+   {
+    "g": "ctrl"
+   },
+   {
+    "g": "x"
+   },
+   null
+  ],
+  [
+   null,
+   {
+    "g": "ctrl"
+   },
+   {
+    "g": "x"
+   }
+  ],
+  [
+   {
+    "g": "measure"
+   },
+   {
+    "g": "measure"
+   },
+   {
+    "g": "measure"
+   }
+  ]
+ ],
+ "meta": {
+  "description": "(|0\u20260> + |1\u20261>)/\u221a2"
+ }
+}

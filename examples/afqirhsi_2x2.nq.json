@@ -1,0 +1,627 @@
+{
+ "name": "AFQIRHSI 2x2 colour image",
+ "num_qubits": 9,
+ "labels": [
+  "pos0",
+  "pos1",
+  "adj_U",
+  "adj_D",
+  "adj_L",
+  "adj_R",
+  "col0",
+  "col1",
+  "inten"
+ ],
+ "columns": [
+  [
+   {
+    "g": "h"
+   },
+   {
+    "g": "h"
+   },
+   null,
+   null,
+   null,
+   null,
+   null,
+   {
+    "g": "h"
+   },
+   {
+    "g": "h"
+   }
+  ],
+  [
+   {
+    "g": "barrier"
+   },
+   {
+    "g": "barrier"
+   },
+   {
+    "g": "barrier"
+   },
+   {
+    "g": "barrier"
+   },
+   {
+    "g": "barrier"
+   },
+   {
+    "g": "barrier"
+   },
+   {
+    "g": "barrier"
+   },
+   {
+    "g": "barrier"
+   },
+   {
+    "g": "barrier"
+   }
+  ],
+  [
+   {
+    "g": "actrl"
+   },
+   {
+    "g": "actrl"
+   },
+   null,
+   {
+    "g": "x"
+   },
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   {
+    "g": "actrl"
+   },
+   {
+    "g": "actrl"
+   },
+   null,
+   null,
+   null,
+   {
+    "g": "x"
+   },
+   null,
+   null,
+   null
+  ],
+  [
+   {
+    "g": "actrl"
+   },
+   {
+    "g": "actrl"
+   },
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   {
+    "g": "p",
+    "p": [
+     "pi/255*156.667"
+    ]
+   }
+  ],
+  [
+   {
+    "g": "ctrl"
+   },
+   {
+    "g": "actrl"
+   },
+   null,
+   {
+    "g": "x"
+   },
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   {
+    "g": "ctrl"
+   },
+   {
+    "g": "actrl"
+   },
+   null,
+   null,
+   {
+    "g": "x"
+   },
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   {
+    "g": "ctrl"
+   },
+   {
+    "g": "actrl"
+   },
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   {
+    "g": "p",
+    "p": [
+     "pi/255*83.3333"
+    ]
+   }
+  ],
+  [
+   {
+    "g": "actrl"
+   },
+   {
+    "g": "ctrl"
+   },
+   {
+    "g": "x"
+   },
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   {
+    "g": "actrl"
+   },
+   {
+    "g": "ctrl"
+   },
+   null,
+   null,
+   null,
+   {
+    "g": "x"
+   },
+   null,
+   null,
+   null
+  ],
+  [
+   {
+    "g": "actrl"
+   },
+   {
+    "g": "ctrl"
+   },
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   {
+    "g": "p",
+    "p": [
+     "pi/255*113.333"
+    ]
+   }
+  ],
+  [
+   {
+    "g": "ctrl"
+   },
+   {
+    "g": "ctrl"
+   },
+   {
+    "g": "x"
+   },
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   {
+    "g": "ctrl"
+   },
+   {
+    "g": "ctrl"
+   },
+   null,
+   null,
+   {
+    "g": "x"
+   },
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   {
+    "g": "ctrl"
+   },
+   {
+    "g": "ctrl"
+   },
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   {
+    "g": "p",
+    "p": [
+     "pi/255*186.667"
+    ]
+   }
+  ],
+  [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   {
+    "g": "h"
+   }
+  ],
+  [
+   {
+    "g": "barrier"
+   },
+   {
+    "g": "barrier"
+   },
+   {
+    "g": "barrier"
+   },
+   {
+    "g": "barrier"
+   },
+   {
+    "g": "barrier"
+   },
+   {
+    "g": "barrier"
+   },
+   {
+    "g": "barrier"
+   },
+   {
+    "g": "barrier"
+   },
+   {
+    "g": "barrier"
+   }
+  ],
+  [
+   {
+    "g": "actrl"
+   },
+   {
+    "g": "actrl"
+   },
+   null,
+   null,
+   null,
+   null,
+   {
+    "g": "ry",
+    "p": [
+     "2*0.0307731088"
+    ]
+   },
+   {
+    "g": "actrl"
+   },
+   null
+  ],
+  [
+   {
+    "g": "actrl"
+   },
+   {
+    "g": "actrl"
+   },
+   null,
+   null,
+   null,
+   null,
+   {
+    "g": "ry",
+    "p": [
+     "2*0.568160374"
+    ]
+   },
+   {
+    "g": "ctrl"
+   },
+   null
+  ],
+  [
+   {
+    "g": "ctrl"
+   },
+   {
+    "g": "actrl"
+   },
+   null,
+   null,
+   null,
+   null,
+   {
+    "g": "ry",
+    "p": [
+     "2*1.00432166"
+    ]
+   },
+   {
+    "g": "actrl"
+   },
+   null
+  ],
+  [
+   {
+    "g": "ctrl"
+   },
+   {
+    "g": "actrl"
+   },
+   null,
+   null,
+   null,
+   null,
+   {
+    "g": "ry",
+    "p": [
+     "2*0.81681409"
+    ]
+   },
+   {
+    "g": "ctrl"
+   },
+   null
+  ],
+  [
+   {
+    "g": "actrl"
+   },
+   {
+    "g": "ctrl"
+   },
+   null,
+   null,
+   null,
+   null,
+   {
+    "g": "ry",
+    "p": [
+     "2*0.556712425"
+    ]
+   },
+   {
+    "g": "actrl"
+   },
+   null
+  ],
+  [
+   {
+    "g": "actrl"
+   },
+   {
+    "g": "ctrl"
+   },
+   null,
+   null,
+   null,
+   null,
+   {
+    "g": "ry",
+    "p": [
+     "2*0.739198271"
+    ]
+   },
+   {
+    "g": "ctrl"
+   },
+   null
+  ],
+  [
+   {
+    "g": "ctrl"
+   },
+   {
+    "g": "ctrl"
+   },
+   null,
+   null,
+   null,
+   null,
+   {
+    "g": "ry",
+    "p": [
+     "2*0.246885632"
+    ]
+   },
+   {
+    "g": "actrl"
+   },
+   null
+  ],
+  [
+   {
+    "g": "ctrl"
+   },
+   {
+    "g": "ctrl"
+   },
+   null,
+   null,
+   null,
+   null,
+   {
+    "g": "ry",
+    "p": [
+     "2*0.813448098"
+    ]
+   },
+   {
+    "g": "ctrl"
+   },
+   null
+  ],
+  [
+   {
+    "g": "measure"
+   },
+   {
+    "g": "measure"
+   },
+   {
+    "g": "measure"
+   },
+   {
+    "g": "measure"
+   },
+   {
+    "g": "measure"
+   },
+   {
+    "g": "measure"
+   },
+   {
+    "g": "measure"
+   },
+   {
+    "g": "measure"
+   },
+   {
+    "g": "measure"
+   }
+  ]
+ ],
+ "meta": {
+  "template": "qimage",
+  "model": "AFQIRHSI",
+  "side": 2,
+  "edge_threshold": 40.0,
+  "input_rgb": [
+   [
+    250,
+    120,
+    100
+   ],
+   [
+    40,
+    60,
+    150
+   ],
+   [
+    60,
+    200,
+    80
+   ],
+   [
+    240,
+    230,
+    90
+   ]
+  ],
+  "pixels": [
+   {
+    "k": 0,
+    "rgb": [
+     250,
+     120,
+     100
+    ],
+    "H": 7.052677030544469,
+    "S": 0.36170212765957444,
+    "I": 156.66666666666666,
+    "adj": [
+     0,
+     1,
+     0,
+     1
+    ]
+   },
+   {
+    "k": 1,
+    "rgb": [
+     40,
+     60,
+     150
+    ],
+    "H": 230.17357018463852,
+    "S": 0.52,
+    "I": 83.33333333333333,
+    "adj": [
+     0,
+     1,
+     1,
+     0
+    ]
+   },
+   {
+    "k": 2,
+    "rgb": [
+     60,
+     200,
+     80
+    ],
+    "H": 127.58908946863863,
+    "S": 0.47058823529411764,
+    "I": 113.33333333333333,
+    "adj": [
+     1,
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "k": 3,
+    "rgb": [
+     240,
+     230,
+     90
+    ],
+    "H": 56.582018908348175,
+    "S": 0.5178571428571428,
+    "I": 186.66666666666666,
+    "adj": [
+     1,
+     0,
+     1,
+     0
+    ]
+   }
+  ],
+  "description": "AFQIRHSI 2x2: position (2), adjacency U/D/L/R (4), HSI colour (2), Fourier-phase intensity (1) = 9 qubits"
+ }
+}

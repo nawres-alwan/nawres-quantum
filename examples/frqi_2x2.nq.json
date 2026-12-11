@@ -1,0 +1,121 @@
+{
+ "name": "FRQI 2x2 grayscale image",
+ "num_qubits": 3,
+ "labels": [
+  "x0",
+  "y0",
+  "color"
+ ],
+ "columns": [
+  [
+   {
+    "g": "h"
+   },
+   {
+    "g": "h"
+   },
+   null
+  ],
+  [
+   {
+    "g": "actrl"
+   },
+   {
+    "g": "actrl"
+   },
+   {
+    "g": "ry",
+    "p": [
+     "2*0.967117738"
+    ]
+   }
+  ],
+  [
+   {
+    "g": "ctrl"
+   },
+   {
+    "g": "actrl"
+   },
+   {
+    "g": "ry",
+    "p": [
+     "2*0.394239078"
+    ]
+   }
+  ],
+  [
+   {
+    "g": "actrl"
+   },
+   {
+    "g": "ctrl"
+   },
+   {
+    "g": "ry",
+    "p": [
+     "2*0.887037926"
+    ]
+   }
+  ],
+  [
+   {
+    "g": "ctrl"
+   },
+   {
+    "g": "ctrl"
+   },
+   {
+    "g": "ry",
+    "p": [
+     "2*1.33671687"
+    ]
+   }
+  ],
+  [
+   {
+    "g": "measure"
+   },
+   {
+    "g": "measure"
+   },
+   {
+    "g": "measure"
+   }
+  ]
+ ],
+ "meta": {
+  "template": "qimage",
+  "model": "FRQI",
+  "side": 2,
+  "input_rgb": [
+   [
+    250,
+    120,
+    100
+   ],
+   [
+    40,
+    60,
+    150
+   ],
+   [
+    60,
+    200,
+    80
+   ],
+   [
+    240,
+    230,
+    90
+   ]
+  ],
+  "gray": [
+   157,
+   64,
+   144,
+   217
+  ],
+  "description": "FRQI 2x2: 2 position + 1 colour qubit; gray value as the angle of an RY rotation (t = g/255\u00b7\u03c0/2)"
+ }
+}

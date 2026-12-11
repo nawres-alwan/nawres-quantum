@@ -1,0 +1,77 @@
+{
+ "name": "Grover search (2 qubits, marks 11)",
+ "num_qubits": 2,
+ "labels": [
+  "q0",
+  "q1"
+ ],
+ "columns": [
+  [
+   {
+    "g": "h"
+   },
+   {
+    "g": "h"
+   }
+  ],
+  [
+   {
+    "g": "ctrl"
+   },
+   {
+    "g": "z"
+   }
+  ],
+  [
+   {
+    "g": "h"
+   },
+   {
+    "g": "h"
+   }
+  ],
+  [
+   {
+    "g": "x"
+   },
+   {
+    "g": "x"
+   }
+  ],
+  [
+   {
+    "g": "ctrl"
+   },
+   {
+    "g": "z"
+   }
+  ],
+  [
+   {
+    "g": "x"
+   },
+   {
+    "g": "x"
+   }
+  ],
+  [
+   {
+    "g": "h"
+   },
+   {
+    "g": "h"
+   }
+  ],
+  [
+   {
+    "g": "measure"
+   },
+   {
+    "g": "measure"
+   }
+  ]
+ ],
+ "meta": {
+  "description": "One Grover iteration finds |11> with probability 1"
+ }
+}

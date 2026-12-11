@@ -1,0 +1,98 @@
+{
+ "name": "QFT on 3 qubits (input |001>)",
+ "num_qubits": 3,
+ "labels": [
+  "q0",
+  "q1",
+  "q2"
+ ],
+ "columns": [
+  [
+   {
+    "g": "x"
+   },
+   null,
+   null
+  ],
+  [
+   null,
+   null,
+   {
+    "g": "h"
+   }
+  ],
+  [
+   null,
+   {
+    "g": "ctrl"
+   },
+   {
+    "g": "p",
+    "p": [
+     "pi/2"
+    ]
+   }
+  ],
+  [
+   {
+    "g": "ctrl"
+   },
+   null,
+   {
+    "g": "p",
+    "p": [
+     "pi/4"
+    ]
+   }
+  ],
+  [
+   null,
+   {
+    "g": "h"
+   },
+   null
+  ],
+  [
+   {
+    "g": "ctrl"
+   },
+   {
+    "g": "p",
+    "p": [
+     "pi/2"
+    ]
+   },
+   null
+  ],
+  [
+   {
+    "g": "h"
+   },
+   null,
+   null
+  ],
+  [
+   {
+    "g": "swap"
+   },
+   null,
+   {
+    "g": "swap"
+   }
+  ],
+  [
+   {
+    "g": "measure"
+   },
+   {
+    "g": "measure"
+   },
+   {
+    "g": "measure"
+   }
+  ]
+ ],
+ "meta": {
+  "description": "Quantum Fourier transform: uniform magnitudes, phases carry the input"
+ }
+}

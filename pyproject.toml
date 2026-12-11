@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nawres-quantum"
+version = "0.2.0"
+description = "Nawres Quantum: a drag-and-drop quantum circuit builder built on Qiskit"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Nawras" }]
+dependencies = [
+  "qiskit>=2.3,<3",
+  "numpy>=1.26",
+  "matplotlib>=3.8",
+  "pylatexenc>=2.10",
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "httpx>=0.27"]
+
+[project.scripts]
+nawres-quantum = "nawres_quantum.cli:main"
+
+[tool.setuptools]
+packages = ["nawres_quantum"]
+
+[tool.setuptools.package-data]
+nawres_quantum = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

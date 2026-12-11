@@ -1,0 +1,35 @@
+{
+ "name": "Bell state",
+ "num_qubits": 2,
+ "labels": [
+  "q0",
+  "q1"
+ ],
+ "columns": [
+  [
+   {
+    "g": "h"
+   },
+   null
+  ],
+  [
+   {
+    "g": "ctrl"
+   },
+   {
+    "g": "x"
+   }
+  ],
+  [
+   {
+    "g": "measure"
+   },
+   {
+    "g": "measure"
+   }
+  ]
+ ],
+ "meta": {
+  "description": "(|00> + |11>)/\u221a2: counts only 00 and 11"
+ }
+}

@@ -1,0 +1,341 @@
+{
+ "name": "NEQR 2x2 8-bit grayscale image",
+ "num_qubits": 10,
+ "labels": [
+  "x0",
+  "y0",
+  "c0",
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "c5",
+  "c6",
+  "c7"
+ ],
+ "columns": [
+  [
+   {
+    "g": "h"
+   },
+   {
+    "g": "h"
+   },
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   {
+    "g": "actrl"
+   },
+   {
+    "g": "actrl"
+   },
+   {
+    "g": "x"
+   },
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   {
+    "g": "actrl"
+   },
+   {
+    "g": "actrl"
+   },
+   null,
+   null,
+   {
+    "g": "x"
+   },
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   {
+    "g": "actrl"
+   },
+   {
+    "g": "actrl"
+   },
+   null,
+   null,
+   null,
+   {
+    "g": "x"
+   },
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   {
+    "g": "actrl"
+   },
+   {
+    "g": "actrl"
+   },
+   null,
+   null,
+   null,
+   null,
+   {
+    "g": "x"
+   },
+   null,
+   null,
+   null
+  ],
+  [
+   {
+    "g": "actrl"
+   },
+   {
+    "g": "actrl"
+   },
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   {
+    "g": "x"
+   }
+  ],
+  [
+   {
+    "g": "ctrl"
+   },
+   {
+    "g": "actrl"
+   },
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   {
+    "g": "x"
+   },
+   null
+  ],
+  [
+   {
+    "g": "actrl"
+   },
+   {
+    "g": "ctrl"
+   },
+   null,
+   null,
+   null,
+   null,
+   {
+    "g": "x"
+   },
+   null,
+   null,
+   null
+  ],
+  [
+   {
+    "g": "actrl"
+   },
+   {
+    "g": "ctrl"
+   },
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   {
+    "g": "x"
+   }
+  ],
+  [
+   {
+    "g": "ctrl"
+   },
+   {
+    "g": "ctrl"
+   },
+   {
+    "g": "x"
+   },
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   {
+    "g": "ctrl"
+   },
+   {
+    "g": "ctrl"
+   },
+   null,
+   null,
+   null,
+   {
+    "g": "x"
+   },
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   {
+    "g": "ctrl"
+   },
+   {
+    "g": "ctrl"
+   },
+   null,
+   null,
+   null,
+   null,
+   {
+    "g": "x"
+   },
+   null,
+   null,
+   null
+  ],
+  [
+   {
+    "g": "ctrl"
+   },
+   {
+    "g": "ctrl"
+   },
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   {
+    "g": "x"
+   },
+   null
+  ],
+  [
+   {
+    "g": "ctrl"
+   },
+   {
+    "g": "ctrl"
+   },
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   {
+    "g": "x"
+   }
+  ],
+  [
+   {
+    "g": "measure"
+   },
+   {
+    "g": "measure"
+   },
+   {
+    "g": "measure"
+   },
+   {
+    "g": "measure"
+   },
+   {
+    "g": "measure"
+   },
+   {
+    "g": "measure"
+   },
+   {
+    "g": "measure"
+   },
+   {
+    "g": "measure"
+   },
+   {
+    "g": "measure"
+   },
+   {
+    "g": "measure"
+   }
+  ]
+ ],
+ "meta": {
+  "template": "qimage",
+  "model": "NEQR",
+  "side": 2,
+  "bits": 8,
+  "input_rgb": [
+   [
+    250,
+    120,
+    100
+   ],
+   [
+    40,
+    60,
+    150
+   ],
+   [
+    60,
+    200,
+    80
+   ],
+   [
+    240,
+    230,
+    90
+   ]
+  ],
+  "gray": [
+   157,
+   64,
+   144,
+   217
+  ],
+  "levels": [
+   157,
+   64,
+   144,
+   217
+  ],
+  "description": "NEQR 2x2: 2 position + 8 colour qubits; gray value stored as a 8-bit basis state (c0 = least significant bit)"
+ }
+}

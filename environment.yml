@@ -1,0 +1,19 @@
+# conda env create -f environment.yml
+# conda activate nawres-quantum
+# pip install -e .
+# nawres-quantum
+name: nawres-quantum
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - qiskit==2.6.3
+      - numpy==2.5.3
+      - matplotlib==3.11.2
+      - pylatexenc==2.11
+      - fastapi==0.167.0
+      - uvicorn==0.54.0
+      - pytest
+      - httpx

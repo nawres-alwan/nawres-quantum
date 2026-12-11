@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nawres Quantum · Circuit Studio</title>
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <img src="/static/logo.svg" alt="" class="logo">
+    <div>
+      <div class="brand-name">Nawres <span>Quantum</span></div>
+      <div class="brand-sub">Circuit Studio · quantum image representations · powered by Qiskit</div>
+    </div>
+  </div>
+  <div class="name-wrap">
+    <svg class="ic" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>
+    <input id="circuitName" class="circuit-name" value="Untitled circuit" maxlength="80" aria-label="Circuit name">
+  </div>
+  <div class="top-actions">
+    <button id="btnTheme" class="ghost" title="Light / dark theme">◐ Theme</button>
+    <button id="btnAbout" class="ghost">About</button>
+    <button id="btnHelp" class="ghost">Help</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <details class="side-section" open>
+      <summary>Gate palette</summary>
+      <div id="paletteGroups"></div>
+    </details>
+
+    <details class="side-section" id="qirSection" open>
+      <summary>Quantum image (QIR)</summary>
+      <div class="qir">
+        <div class="seg" id="qirModels"></div>
+        <div class="row2">
+          <label>Size <select id="qirSide"></select></label>
+          <label id="qirBitsWrap" hidden>Bits <select id="qirBits"></select></label>
+          <label id="qirThrWrap" hidden>Edge <input type="number" id="qirThreshold" value="40" min="0" max="255"></label>
+        </div>
+        <div class="img-editor" id="imgEditor"></div>
+        <div class="row2 presets">
+          <button data-preset="demo" class="xs">Demo</button>
+          <button data-preset="gradient" class="xs">Gradient</button>
+          <button data-preset="checker" class="xs">Checker</button>
+          <button data-preset="random" class="xs">Random</button>
+        </div>
+        <div class="qir-info" id="qirInfo"></div>
+        <button id="btnQir" class="primary full">Build image circuit</button>
+      </div>
+    </details>
+
+    <details class="side-section" open>
+      <summary>Templates</summary>
+      <select id="templateSelect"></select>
+      <button id="btnLoadTemplate" class="full">Load template</button>
+    </details>
+
+    <div class="trash" id="trash" title="Drop a gate here to delete it">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7zm3-3h6l1 2H8l1-2z"/></svg> Drop a gate here to delete
+    </div>
+  </aside>
+
+  <main class="workspace">
+    <div class="toolbar">
+      <div class="tb-group">
+        <span class="tb-label">Qubits</span>
+        <div class="stepper">
+          <button id="btnQMinus" title="Remove last qubit">−</button>
+          <span id="qCount">3</span>
+          <button id="btnQPlus" title="Add a qubit">+</button>
+        </div>
+      </div>
+      <div class="tb-group">
+        <label class="tb-label" for="shots">Shots</label>
+        <input id="shots" type="number" min="1" max="100000" value="1024" class="num">
+        <label class="tb-label" for="seed">Seed</label>
+        <input id="seed" type="text" value="7" class="num narrow" title="Leave empty for a random seed">
+      </div>
+      <details class="tb-group noise" id="noiseBox">
+        <summary>Noise <span id="noiseBadge" class="badge" hidden>on</span></summary>
+        <div class="noise-panel">
+          <label>1-qubit depolarizing p₁ <input id="p1" type="number" min="0" max="1" step="0.001" value="0"></label>
+          <label>Multi-qubit depolarizing p₂ <input id="p2" type="number" min="0" max="1" step="0.001" value="0"></label>
+          <label>Readout flip <input id="pr" type="number" min="0" max="1" step="0.001" value="0"></label>
+          <p class="muted small">All zero means ideal simulation.</p>
+        </div>
+      </details>
+      <label class="tb-group check" title="Measure every qubit at the end if the circuit has no measurement">
+        <input type="checkbox" id="autoMeasure" checked> Auto-measure
+      </label>
+      <div class="tb-group">
+        <button id="btnRun" class="primary run" title="Ctrl+Enter">▶ Run</button>
+        <button id="btnDraw" title="Draw the circuit with Qiskit">Draw</button>
+      </div>
+      <div class="tb-group">
+        <button id="btnUndo" class="icon" title="Undo (Ctrl+Z)">↶</button>
+        <button id="btnRedo" class="icon" title="Redo (Ctrl+Y)">↷</button>
+        <button id="btnCompact" title="Remove empty columns">Compact</button>
+        <button id="btnClear" title="Remove all gates">Clear</button>
+      </div>
+      <div class="tb-group">
+        <button id="btnSave" title="Save circuit as JSON">Save</button>
+        <button id="btnOpen" title="Open a saved JSON circuit">Open</button>
+        <input type="file" id="fileInput" accept=".json,application/json" hidden>
+        <button id="btnPng" title="Download the Qiskit circuit diagram">PNG</button>
+      </div>
+    </div>
+
+    <div class="canvas-card">
+      <div class="canvas-head">
+        <span class="canvas-title">Circuit canvas</span>
+        <span id="canvasMeta" class="muted small"></span>
+      </div>
+      <div class="circuit-scroll" id="circuitScroll">
+        <div id="circuit" class="circuit"></div>
+        <div id="emptyState" class="empty-state" hidden>
+          <div class="es-title">Start building</div>
+          <div>Drag a gate from the palette onto a wire, load a template, or build a quantum image from the sidebar.</div>
+        </div>
+      </div>
+      <div class="hint muted small">
+        ● / ○ control every gate in the same column · double-click a gate to edit its angle or flip a control · right-click or Delete removes it · Ctrl+Z undo · Ctrl+Enter run
+      </div>
+    </div>
+
+    <section class="results">
+      <nav class="tabs" id="tabs">
+        <button data-tab="circuit" class="active">Circuit</button>
+        <button data-tab="counts">Counts</button>
+        <button data-tab="probs">Probabilities</button>
+        <button data-tab="qubits">Qubits &amp; Bloch</button>
+        <button data-tab="state">Statevector</button>
+        <button data-tab="stats">Cost</button>
+        <button data-tab="code">Code</button>
+        <button data-tab="img" id="tabImg" hidden>Image decode</button>
+        <span id="staleNote" class="stale" hidden>Circuit changed · press Run</span>
+      </nav>
+      <div class="panel" id="panel-circuit"><p class="muted">Press <b>Draw</b> or <b>Run</b> to see the circuit drawn by Qiskit.</p></div>
+      <div class="panel" id="panel-counts" hidden></div>
+      <div class="panel" id="panel-probs" hidden></div>
+      <div class="panel" id="panel-qubits" hidden></div>
+      <div class="panel" id="panel-state" hidden></div>
+      <div class="panel" id="panel-stats" hidden></div>
+      <div class="panel" id="panel-code" hidden>
+        <div class="code-bar">
+          <select id="codeFormat">
+            <option value="python">Qiskit Python</option>
+            <option value="qasm3">OpenQASM 3</option>
+            <option value="qasm2">OpenQASM 2</option>
+          </select>
+          <button id="btnCodeRefresh">Generate</button>
+          <button id="btnCodeCopy">Copy</button>
+          <button id="btnCodeDownload">Download</button>
+        </div>
+        <textarea id="codeText" readonly spellcheck="false"></textarea>
+      </div>
+      <div class="panel" id="panel-img" hidden></div>
+    </section>
+  </main>
+</div>
+
+<footer class="statusbar">
+  <span id="sbState" class="sb-dot">Ready</span>
+  <span id="sbCircuit"></span>
+  <span id="sbRun"></span>
+  <span class="sb-right" id="sbVersion"></span>
+</footer>
+
+<div id="busy" class="busy" hidden><div class="spinner"></div><div>Simulating with Qiskit…</div></div>
+<div id="popover" class="popover" hidden></div>
+<div id="modalBack" class="modal-back" hidden></div>
+<div id="helpBox" class="modal" hidden>
+  <h2>Quick guide</h2>
+  <ol>
+    <li><b>Qubits:</b> − / + in the toolbar (1 to 10). Click a wire name to rename it.</li>
+    <li><b>Gates:</b> drag from the palette onto a wire. Drag a placed gate to move it, or onto the bin to delete it. Double-click a palette tile to append it.</li>
+    <li><b>Controls:</b> every ● (control on |1⟩) or ○ (control on |0⟩) controls all gates in the same column. CNOT, CZ, CCX and CP drop ready-made pairs.</li>
+    <li><b>SWAP:</b> two × in the same column.</li>
+    <li><b>Angles:</b> double-click RX, RY, RZ, P or U and type <code>pi/4</code>, <code>2*pi/3</code>…</li>
+    <li><b>Quantum images:</b> choose FRQI, NEQR, MCQI or AFQIRHSI, the size and the pixels, then <i>Build image circuit</i> and Run. The <i>Image decode</i> tab reads the image back from the counts.</li>
+    <li><b>Run:</b> shots, seed and optional noise, then ▶ Run. Results: counts against exact probabilities, per-qubit P(1), Bloch vectors, statevector, cost before and after transpiling.</li>
+    <li><b>Export:</b> the Code tab gives a runnable Qiskit script or OpenQASM; Save/Open keep circuits as JSON.</li>
+    <li><b>Bit order:</b> as in Qiskit, the rightmost bit is the first measured qubit.</li>
+  </ol>
+  <button class="primary modal-close">Close</button>
+</div>
+<div id="aboutBox" class="modal" hidden>
+  <h2>Nawres Quantum</h2>
+  <p>A visual circuit studio for quantum image representation research. Circuits are edited in the browser,
+     compiled to Qiskit <code>QuantumCircuit</code> objects by a local Python server, simulated with
+     <code>StatevectorSampler</code> / <code>DensityMatrix</code>, and exported as Qiskit or OpenQASM.</p>
+  <h3>Image models</h3>
+  <div id="aboutModels"></div>
+  <p class="muted small" id="aboutVersion"></p>
+  <button class="primary modal-close">Close</button>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
