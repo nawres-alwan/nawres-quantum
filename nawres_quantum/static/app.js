@@ -22,7 +22,9 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 /* ------------------------------------------------------------------ API */
 async function api(path, body) {
   const opt = body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) };
-  const r = await fetch(path, opt);
+  let r;
+  try { r = await fetch(path, opt); }
+  catch (_) { throw new Error("Cannot reach the Nawres Quantum server (check the connection). Your circuit is saved in this browser."); }
   let data = null;
   try { data = await r.json(); } catch (_) { /* empty */ }
   if (!r.ok) {
@@ -65,9 +67,56 @@ function redo() {
 function afterChange() {
   normaliseLocal();
   render();
-  try { localStorage.setItem("nq.circuit", JSON.stringify(state)); } catch (_) { /* private mode */ }
   setStale(lastResult !== null || lastImage !== null);
+  saveSession();
 }
+/* ------------------------------------------------- autosave (browser) */
+const LS = {
+  get(key, fallback = null) { try { const v = localStorage.getItem(key); return v === null ? fallback : JSON.parse(v); } catch (_) { return fallback; } },
+  set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (_) { return false; } },
+};
+const SETTINGS = ["shots", "seed", "p1", "p2", "pr", "qirThreshold"];
+let saveTimer = null;
+
+function saveSession() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    const settings = {};
+    SETTINGS.forEach((id) => { settings[id] = $(id).value; });
+    settings.autoMeasure = $("autoMeasure").checked;
+    const ok = LS.set("nq.circuit", state) && LS.set("nq.session", {
+      settings, tab: activeTab,
+      qir: { model: QIR.model, side: QIR.side, pixels: QIR.pixels, bits: $("qirBits").value },
+      undo: undoStack.slice(-40), redo: redoStack.slice(-40), stale,
+    });
+    if (lastResult) {
+      // results are optional: drop the PNG first if the browser storage is full
+      if (!LS.set("nq.result", lastResult)) LS.set("nq.result", Object.assign({}, lastResult, { image: null }));
+    } else localStorage.removeItem("nq.result");
+    $("sbSaved").textContent = ok ? `Saved ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}` : "Not saved (browser storage blocked)";
+  }, 250);
+}
+
+function restoreSession() {
+  const saved = LS.get("nq.circuit");
+  if (saved && saved.num_qubits && Array.isArray(saved.columns)) state = Object.assign(emptyCircuit(saved.num_qubits), saved);
+  const sess = LS.get("nq.session", {});
+  if (sess.settings) {
+    SETTINGS.forEach((id) => { if (sess.settings[id] !== undefined) $(id).value = sess.settings[id]; });
+    $("autoMeasure").checked = sess.settings.autoMeasure !== false;
+    $("noiseBadge").hidden = !(+$("p1").value || +$("p2").value || +$("pr").value);
+  }
+  if (sess.qir && QIR.info[sess.qir.model]) {
+    QIR.model = sess.qir.model; QIR.side = sess.qir.side || 2;
+    if (Array.isArray(sess.qir.pixels)) QIR.pixels = sess.qir.pixels;
+    if (sess.qir.bits) $("qirBits").innerHTML = `<option selected>${+sess.qir.bits}</option>`;
+  }
+  undoStack = Array.isArray(sess.undo) ? sess.undo : [];
+  redoStack = Array.isArray(sess.redo) ? sess.redo : [];
+  const res = LS.get("nq.result");
+  return { res, tab: sess.tab, stale: !!sess.stale };
+}
+
 function setStale(v) { stale = v; $("staleNote").hidden = !v; }
 
 function normaliseLocal() {
@@ -382,6 +431,7 @@ async function runCircuit() {
   try {
     const res = await api("/api/run", { circuit: state, options: options() });
     lastResult = res; lastImage = res.image; lastText = res.text || "";
+    saveSession();
     setStale(false);
     renderResults();
     if (["circuit", "code"].includes(activeTab)) showTab("counts");
@@ -519,6 +569,7 @@ function bindToolbar() {
 /* ------------------------------------------------------------ results */
 function showTab(name) {
   activeTab = name;
+  if (typeof saveSession === "function" && CAT) saveSession();
   document.querySelectorAll("#tabs button[data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
   document.querySelectorAll(".panel").forEach((p) => (p.hidden = p.id !== "panel-" + name));
   if (name === "code" && !$("codeText").value) loadCode();
@@ -717,6 +768,7 @@ function presetImage(kind, side) {
 function renderQir() {
   const info = QIR.info[QIR.model];
   if (!info) return;
+  if (CAT) saveSession();
   if (!info.sides.includes(QIR.side)) QIR.side = info.sides[0];
   if (QIR.pixels.length !== QIR.side * QIR.side) QIR.pixels = presetImage("demo", QIR.side);
   document.querySelectorAll("#qirModels button").forEach((b) => b.classList.toggle("on", b.dataset.model === QIR.model));
@@ -746,7 +798,7 @@ function bindQir() {
   $("qirBits").onchange = renderQir;
   $("imgEditor").addEventListener("input", (e) => {
     const k = e.target.dataset.k;
-    if (k !== undefined) QIR.pixels[+k] = fromHex(e.target.value);
+    if (k !== undefined) { QIR.pixels[+k] = fromHex(e.target.value); saveSession(); }
   });
   document.querySelectorAll(".presets button").forEach((b) => (b.onclick = () => { QIR.pixels = presetImage(b.dataset.preset, QIR.side); renderQir(); }));
   $("btnQir").onclick = async () => {
@@ -776,29 +828,48 @@ function updateMeta() {
 
 /* --------------------------------------------------------------- init */
 async function init() {
+  let boot = null, offline = false;
   try {
-    const [cat, info, temps] = await Promise.all([api("/api/gates"), api("/api/info"), api("/api/templates")]);
-    CAT = cat;
-    $("sbVersion").textContent = `Nawres Quantum v${info.version} · Qiskit ${info.qiskit} · server ready`;
-    $("aboutVersion").textContent = `Version ${info.version} · Qiskit ${info.qiskit}`;
-    QIR.info = await api("/api/qimage/models");
-    $("qirModels").innerHTML = Object.keys(QIR.info).map((m) => `<button data-model="${m}">${m}</button>`).join("");
-    $("aboutModels").innerHTML = `<table class="data"><tr><th class="k">model</th><th class="k">qubits</th><th class="k">reference</th></tr>${Object.entries(QIR.info).map(([m, i]) => `<tr><td class="k">${m}</td><td class="k">${esc(i.qubits)}</td><td class="k" style="font-family:inherit">${esc(i.ref)}</td></tr>`).join("")}</table>`;
-    $("templateSelect").innerHTML = temps.map((t) => `<option value="${t.id}">${esc(t.title)}</option>`).join("");
+    const [gates, info, temps, models] = await Promise.all([api("/api/gates"), api("/api/info"), api("/api/templates"), api("/api/qimage/models")]);
+    boot = { gates, info, temps, models };
+    LS.set("nq.boot", boot);
   } catch (err) {
-    document.body.innerHTML = `<p style="padding:30px">Cannot reach the Nawres Quantum server: ${esc(err.message)}</p>`;
-    return;
+    boot = LS.get("nq.boot");
+    offline = true;
+    if (!boot) {
+      document.body.innerHTML = `<p style="padding:30px">Cannot reach the Nawres Quantum server: ${esc(err.message)}</p>`;
+      return;
+    }
   }
-  try {
-    const saved = JSON.parse(localStorage.getItem("nq.circuit") || "null");
-    if (saved && saved.num_qubits && Array.isArray(saved.columns)) state = Object.assign(emptyCircuit(saved.num_qubits), saved);
-  } catch (_) { /* ignore */ }
+  CAT = boot.gates;
+  QIR.info = boot.models;
+  const info = boot.info;
+  $("sbVersion").textContent = `Nawres Quantum v${info.version} · Qiskit ${info.qiskit}` + (offline ? " · server offline" : " · server ready");
+  $("aboutVersion").textContent = `Version ${info.version} · Qiskit ${info.qiskit}`;
+  $("qirModels").innerHTML = Object.keys(QIR.info).map((m) => `<button data-model="${m}">${m}</button>`).join("");
+  $("aboutModels").innerHTML = `<table class="data"><tr><th class="k">model</th><th class="k">qubits</th><th class="k">reference</th></tr>${Object.entries(QIR.info).map(([m, i]) => `<tr><td class="k">${m}</td><td class="k">${esc(i.qubits)}</td><td class="k" style="font-family:inherit">${esc(i.ref)}</td></tr>`).join("")}</table>`;
+  $("templateSelect").innerHTML = boot.temps.map((t) => `<option value="${t.id}">${esc(t.title)}</option>`).join("");
+
   try { const t = localStorage.getItem("nq.theme"); if (t) document.documentElement.dataset.theme = t; } catch (_) { /* ignore */ }
+  const restored = restoreSession();
   buildPalette();
   renderQir();
   bindCanvas();
   bindToolbar();
   normaliseLocal();
   render();
+  if (restored.res) {
+    lastResult = restored.res; lastImage = restored.res.image; lastText = restored.res.text || "";
+    renderResults();
+    setStale(restored.stale);
+    $("sbRun").textContent = `Restored last run: ${restored.res.shots} shots`;
+  }
+  if (restored.tab && $("panel-" + restored.tab) && (restored.tab !== "img" || (lastResult && lastResult.image_decode))) showTab(restored.tab);
+  if (offline) { setStatus("Server offline · editing works, Run needs the server", "err"); toast("Server not reachable. Your saved circuit is loaded; Run will work when the connection is back.", true); }
+  // keep settings fields saved as you type
+  [...SETTINGS, "autoMeasure"].forEach((id) => $(id).addEventListener("input", saveSession));
+  $("autoMeasure").addEventListener("change", saveSession);
+  $("qirBits").addEventListener("change", saveSession);
+  window.addEventListener("beforeunload", () => { LS.set("nq.circuit", state); });
 }
 init();
